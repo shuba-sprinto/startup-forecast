@@ -196,7 +196,7 @@
 
   <!-- ORG KPIs -->
   <div class="section-label">Org Summary — Q2 to Date</div>
-  <div class="kpi-grid">
+  <div class="kpi-grid" style="grid-template-columns:repeat(6,1fr)">
     <div class="kpi">
       <div class="kpi-label">Closed ARR (QTD)</div>
       <div class="kpi-value green">$472K</div>
@@ -222,11 +222,18 @@
       <div class="kpi-value">447</div>
       <div class="kpi-sub">Deals created May 1–Jun 23</div>
     </div>
+    <div class="kpi" style="border-color:rgba(99,102,241,0.3);background:rgba(99,102,241,0.04)">
+      <div class="kpi-label" style="color:var(--accent)">SprintoX Demos (Q2)</div>
+      <div class="kpi-value" style="color:var(--accent)">77.6%</div>
+      <div class="kpi-sub">347 of 447 · <span style="color:var(--green);font-weight:600">SX 21.6%</span> vs <span style="color:var(--red);font-weight:600">4.0%</span> win rate</div>
+    </div>
   </div>
 
   <!-- REGION ROLLUP -->
   <div class="section-label" style="margin-top:28px;">Region Rollup</div>
   <div class="region-rollup">
+
+    <!-- AMER -->
     <div class="region-card amer">
       <div class="region-name amer">AMER &nbsp;·&nbsp; Sunit Jogi</div>
       <div class="region-stat"><span class="region-stat-label">Closed ARR</span><span class="region-stat-val">$190,350</span></div>
@@ -238,9 +245,15 @@
       <div class="region-stat"><span class="region-stat-label">Win Rate (lead level)</span><span class="region-stat-val" style="color:var(--amber)">22.3%</span></div>
       <div class="region-stat"><span class="region-stat-label">Cohort</span><span class="region-stat-val">29 won / 130 created</span></div>
       <hr class="region-divider">
+      <div class="region-stat"><span class="region-stat-label" style="color:var(--accent)">SprintoX Demo %</span><span class="region-stat-val" style="color:var(--accent)">78.5%</span></div>
+      <div class="region-stat"><span class="region-stat-label">SX win rate</span><span class="region-stat-val" style="color:var(--green)">28.4%</span></div>
+      <div class="region-stat"><span class="region-stat-label">Non-SX win rate</span><span class="region-stat-val" style="color:var(--red)">0.0%</span></div>
+      <hr class="region-divider">
       <div class="region-attain-pct amer">45.3%</div>
       <div class="region-attain-label">of Q2 quota</div>
     </div>
+
+    <!-- EMEA -->
     <div class="region-card emea">
       <div class="region-name emea">EMEA &nbsp;·&nbsp; Neenu Muthu</div>
       <div class="region-stat"><span class="region-stat-label">Closed ARR</span><span class="region-stat-val">$157,900</span></div>
@@ -252,22 +265,109 @@
       <div class="region-stat"><span class="region-stat-label">Win Rate (lead level)</span><span class="region-stat-val" style="color:var(--amber)">20.1%</span></div>
       <div class="region-stat"><span class="region-stat-label">Cohort</span><span class="region-stat-val">28 won / 139 created</span></div>
       <hr class="region-divider">
+      <div class="region-stat"><span class="region-stat-label" style="color:var(--accent)">SprintoX Demo %</span><span class="region-stat-val" style="color:var(--accent)">71.9%</span></div>
+      <div class="region-stat"><span class="region-stat-label">SX win rate</span><span class="region-stat-val" style="color:var(--green)">25.0%</span></div>
+      <div class="region-stat"><span class="region-stat-label">Non-SX win rate</span><span class="region-stat-val" style="color:var(--amber)">7.7%</span></div>
+      <hr class="region-divider">
       <div class="region-attain-pct emea">32.2%</div>
       <div class="region-attain-label">of Q2 quota · highest risk region</div>
     </div>
+
+    <!-- APAC -->
     <div class="region-card apac">
       <div class="region-name apac">APAC &nbsp;·&nbsp; Rishabh Karpa</div>
       <div class="region-stat"><span class="region-stat-label">Closed ARR</span><span class="region-stat-val">$123,558</span></div>
       <div class="region-stat"><span class="region-stat-label">Q2 Quota</span><span class="region-stat-val">$258,000</span></div>
       <div class="region-stat"><span class="region-stat-label">Open Pipeline</span><span class="region-stat-val">$143,300</span></div>
-      <div class="region-stat"><span class="region-stat-label">Meetings Received</span><span class="region-stat-val">178</span></div>
+      <div class="region-stat"><span class="region-stat-label">Meetings Received</span><span class="region-stat-val">181</span></div>
       <div class="region-stat"><span class="region-stat-label">Wins</span><span class="region-stat-val">32</span></div>
       <hr class="region-divider">
       <div class="region-stat"><span class="region-stat-label">Win Rate (lead level)</span><span class="region-stat-val" style="color:var(--red)">12.4%</span></div>
       <div class="region-stat"><span class="region-stat-label">Cohort</span><span class="region-stat-val">22 won / 178 created</span></div>
       <hr class="region-divider">
+      <div class="region-stat"><span class="region-stat-label" style="color:var(--accent)">SprintoX Demo %</span><span class="region-stat-val" style="color:var(--accent)">81.5%</span></div>
+      <div class="region-stat"><span class="region-stat-label">SX win rate</span><span class="region-stat-val" style="color:var(--amber)">14.5%</span></div>
+      <div class="region-stat"><span class="region-stat-label">Non-SX win rate</span><span class="region-stat-val" style="color:var(--red)">3.0%</span></div>
+      <hr class="region-divider">
       <div class="region-attain-pct apac">47.9%</div>
       <div class="region-attain-label">of Q2 quota · most meetings, lowest conversion</div>
+    </div>
+  </div>
+
+  <!-- LEAD ORIGIN MIX -->
+  <div class="section-label" style="margin-top:32px;">Lead Origin Mix — Where Are Meetings Coming From? (Q2 Cohort)</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+
+    <!-- AMER origin -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title" style="color:var(--amer)">AMER reps · 130 meetings</div>
+      </div>
+      <div style="padding:16px 20px;">
+        <div style="margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span style="color:var(--dim)">US (SMB)</span><span class="mono">101 &nbsp;<strong>77.7%</strong></span></div>
+          <div style="background:var(--border);border-radius:3px;height:6px;overflow:hidden;"><div style="width:77.7%;height:100%;background:var(--amer);border-radius:3px;"></div></div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span style="color:var(--dim)">EMEA (SMB)</span><span class="mono">27 &nbsp;<strong>20.8%</strong></span></div>
+          <div style="background:var(--border);border-radius:3px;height:6px;overflow:hidden;"><div style="width:20.8%;height:100%;background:var(--emea);border-radius:3px;"></div></div>
+        </div>
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);">
+          Primarily US-origin leads. ~1 in 5 meetings is an EMEA account routed to AMER reps.
+        </div>
+      </div>
+    </div>
+
+    <!-- EMEA origin -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title" style="color:var(--emea)">EMEA reps · 139 meetings</div>
+      </div>
+      <div style="padding:16px 20px;">
+        <div style="margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span style="color:var(--dim)">EMEA (SMB)</span><span class="mono">88 &nbsp;<strong>63.3%</strong></span></div>
+          <div style="background:var(--border);border-radius:3px;height:6px;overflow:hidden;"><div style="width:63.3%;height:100%;background:var(--emea);border-radius:3px;"></div></div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span style="color:var(--dim)">US (SMB)</span><span class="mono">48 &nbsp;<strong>34.5%</strong></span></div>
+          <div style="background:var(--border);border-radius:3px;height:6px;overflow:hidden;"><div style="width:34.5%;height:100%;background:var(--amer);border-radius:3px;"></div></div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span style="color:var(--dim)">India (SMB)</span><span class="mono">1 &nbsp;<strong>0.7%</strong></span></div>
+          <div style="background:var(--border);border-radius:3px;height:6px;overflow:hidden;"><div style="width:0.7%;height:100%;background:var(--apac);border-radius:3px;"></div></div>
+        </div>
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);">
+          1 in 3 EMEA meetings is a US-origin lead. Watch for timezone and fit mismatches.
+        </div>
+      </div>
+    </div>
+
+    <!-- APAC origin -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title" style="color:var(--apac)">APAC reps · 181 meetings</div>
+      </div>
+      <div style="padding:16px 20px;">
+        <div style="margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span style="color:var(--dim)">India (SMB)</span><span class="mono">128 &nbsp;<strong>70.7%</strong></span></div>
+          <div style="background:var(--border);border-radius:3px;height:6px;overflow:hidden;"><div style="width:70.7%;height:100%;background:var(--apac);border-radius:3px;"></div></div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span style="color:var(--dim)">APAC (SMB)</span><span class="mono">41 &nbsp;<strong>22.7%</strong></span></div>
+          <div style="background:var(--border);border-radius:3px;height:6px;overflow:hidden;"><div style="width:22.7%;height:100%;background:var(--emea);border-radius:3px;"></div></div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span style="color:var(--dim)">US (SMB)</span><span class="mono">7 &nbsp;<strong>3.9%</strong></span></div>
+          <div style="background:var(--border);border-radius:3px;height:6px;overflow:hidden;"><div style="width:3.9%;height:100%;background:var(--amer);border-radius:3px;"></div></div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span style="color:var(--dim)">EMEA (SMB)</span><span class="mono">2 &nbsp;<strong>1.1%</strong></span></div>
+          <div style="background:var(--border);border-radius:3px;height:6px;overflow:hidden;"><div style="width:1.1%;height:100%;background:var(--emea);border-radius:3px;"></div></div>
+        </div>
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);">
+          Heavily India-concentrated. 93% of meetings are India + APAC origin. Very low US exposure.
+        </div>
+      </div>
     </div>
   </div>
 
@@ -310,6 +410,8 @@
             <th>Meetings Rcvd</th>
             <th>Self-Created</th>
             <th>Win Rate (cohort)</th>
+            <th style="color:var(--accent)">SprintoX %</th>
+            <th style="color:var(--accent)">SX Win Rate</th>
             <th>Avg Deal Size</th>
             <th>Open Deals</th>
             <th>Open ARR</th>
@@ -348,15 +450,15 @@ function checkPw() {
 }
 
 const repData = [
-  { rep:'Amulya Sharma', region:'AMER', manager:'Sunit Jogi', quota:140000, closed_arr:88000, cohort_closed:45000, wins:21, cohort_wins:11, attainment:62.9, meetings_received:66, outbound:1, win_rate:16.7, ads:4190, open_count:32, open_arr:134500, dvq1_arr:115500, s1_arr:0, nc1_arr:19000, w8_new:0, w8_wins:1 },
-  { rep:'Kshirja Bedi', region:'AMER', manager:'Sunit Jogi', quota:140000, closed_arr:59850, cohort_closed:38500, wins:14, cohort_wins:9, attainment:42.8, meetings_received:22, outbound:0, win_rate:40.9, ads:4275, open_count:2, open_arr:8000, dvq1_arr:0, s1_arr:4000, nc1_arr:4000, w8_new:1, w8_wins:0 },
-  { rep:'Kurian Koshy', region:'AMER', manager:'Sunit Jogi', quota:140000, closed_arr:42500, cohort_closed:42500, wins:9, cohort_wins:9, attainment:30.4, meetings_received:42, outbound:0, win_rate:21.4, ads:4722, open_count:14, open_arr:71000, dvq1_arr:49000, s1_arr:5500, nc1_arr:16500, w8_new:2, w8_wins:1 },
-  { rep:'Gurjot Kaur', region:'EMEA', manager:'Neenu Muthu', quota:140000, closed_arr:29750, cohort_closed:25000, wins:6, cohort_wins:5, attainment:21.2, meetings_received:42, outbound:0, win_rate:11.9, ads:4958, open_count:14, open_arr:67500, dvq1_arr:43000, s1_arr:20500, nc1_arr:4000, w8_new:2, w8_wins:0 },
-  { rep:'John Patrick', region:'EMEA', manager:'Neenu Muthu', quota:70000, closed_arr:49500, cohort_closed:37500, wins:13, cohort_wins:10, attainment:70.7, meetings_received:55, outbound:1, win_rate:18.2, ads:3808, open_count:13, open_arr:46500, dvq1_arr:46500, s1_arr:0, nc1_arr:0, w8_new:2, w8_wins:1 },
-  { rep:'Keerthana Daggupati', region:'EMEA', manager:'Neenu Muthu', quota:140000, closed_arr:78650, cohort_closed:64650, wins:16, cohort_wins:13, attainment:56.2, meetings_received:42, outbound:0, win_rate:31.0, ads:4916, open_count:11, open_arr:51250, dvq1_arr:35750, s1_arr:0, nc1_arr:15500, w8_new:0, w8_wins:4 },
-  { rep:'Nikhat Sidiqha', region:'APAC', manager:'Rishabh Karpa', quota:86000, closed_arr:38327, cohort_closed:30900, wins:9, cohort_wins:7, attainment:44.6, meetings_received:66, outbound:0, win_rate:10.6, ads:4259, open_count:8, open_arr:29550, dvq1_arr:16350, s1_arr:0, nc1_arr:13200, w8_new:0, w8_wins:0 },
-  { rep:'Reynold Lopes', region:'APAC', manager:'Rishabh Karpa', quota:86000, closed_arr:38580, cohort_closed:25000, wins:10, cohort_wins:6, attainment:44.9, meetings_received:61, outbound:1, win_rate:9.8, ads:3858, open_count:21, open_arr:93750, dvq1_arr:83000, s1_arr:0, nc1_arr:10750, w8_new:0, w8_wins:1 },
-  { rep:'Rudraksh Arora', region:'APAC', manager:'Rishabh Karpa', quota:86000, closed_arr:46652, cohort_closed:30801, wins:13, cohort_wins:9, attainment:54.2, meetings_received:51, outbound:0, win_rate:17.6, ads:3589, open_count:12, open_arr:37000, dvq1_arr:34000, s1_arr:0, nc1_arr:3000, w8_new:0, w8_wins:0 },
+  { rep:'Amulya Sharma', region:'AMER', manager:'Sunit Jogi', quota:140000, closed_arr:88000, cohort_closed:45000, wins:21, cohort_wins:11, attainment:62.9, meetings_received:66, outbound:1, win_rate:16.7, sx_pct:86.4, sx_wr:19.3, ads:4190, open_count:32, open_arr:134500, dvq1_arr:115500, s1_arr:0, nc1_arr:19000, w8_new:0, w8_wins:1 },
+  { rep:'Kshirja Bedi', region:'AMER', manager:'Sunit Jogi', quota:140000, closed_arr:59850, cohort_closed:38500, wins:14, cohort_wins:9, attainment:42.8, meetings_received:22, outbound:0, win_rate:40.9, sx_pct:54.5, sx_wr:75.0, ads:4275, open_count:2, open_arr:8000, dvq1_arr:0, s1_arr:4000, nc1_arr:4000, w8_new:1, w8_wins:0 },
+  { rep:'Kurian Koshy', region:'AMER', manager:'Sunit Jogi', quota:140000, closed_arr:42500, cohort_closed:42500, wins:9, cohort_wins:9, attainment:30.4, meetings_received:42, outbound:0, win_rate:21.4, sx_pct:78.6, sx_wr:27.3, ads:4722, open_count:14, open_arr:71000, dvq1_arr:49000, s1_arr:5500, nc1_arr:16500, w8_new:2, w8_wins:1 },
+  { rep:'Gurjot Kaur', region:'EMEA', manager:'Neenu Muthu', quota:140000, closed_arr:29750, cohort_closed:25000, wins:6, cohort_wins:5, attainment:21.2, meetings_received:42, outbound:0, win_rate:11.9, sx_pct:54.8, sx_wr:17.4, ads:4958, open_count:14, open_arr:67500, dvq1_arr:43000, s1_arr:20500, nc1_arr:4000, w8_new:2, w8_wins:0 },
+  { rep:'John Patrick', region:'EMEA', manager:'Neenu Muthu', quota:70000, closed_arr:49500, cohort_closed:37500, wins:13, cohort_wins:10, attainment:70.7, meetings_received:55, outbound:1, win_rate:18.2, sx_pct:81.8, sx_wr:22.2, ads:3808, open_count:13, open_arr:46500, dvq1_arr:46500, s1_arr:0, nc1_arr:0, w8_new:2, w8_wins:1 },
+  { rep:'Keerthana Daggupati', region:'EMEA', manager:'Neenu Muthu', quota:140000, closed_arr:78650, cohort_closed:64650, wins:16, cohort_wins:13, attainment:56.2, meetings_received:42, outbound:0, win_rate:31.0, sx_pct:76.2, sx_wr:34.4, ads:4916, open_count:11, open_arr:51250, dvq1_arr:35750, s1_arr:0, nc1_arr:15500, w8_new:0, w8_wins:4 },
+  { rep:'Nikhat Sidiqha', region:'APAC', manager:'Rishabh Karpa', quota:86000, closed_arr:38327, cohort_closed:30900, wins:9, cohort_wins:7, attainment:44.6, meetings_received:69, outbound:0, win_rate:10.6, sx_pct:81.2, sx_wr:10.7, ads:4259, open_count:8, open_arr:29550, dvq1_arr:16350, s1_arr:0, nc1_arr:13200, w8_new:0, w8_wins:0 },
+  { rep:'Reynold Lopes', region:'APAC', manager:'Rishabh Karpa', quota:86000, closed_arr:38580, cohort_closed:25000, wins:10, cohort_wins:6, attainment:44.9, meetings_received:61, outbound:1, win_rate:9.8, sx_pct:85.2, sx_wr:11.5, ads:3858, open_count:21, open_arr:93750, dvq1_arr:83000, s1_arr:0, nc1_arr:10750, w8_new:0, w8_wins:1 },
+  { rep:'Rudraksh Arora', region:'APAC', manager:'Rishabh Karpa', quota:86000, closed_arr:46652, cohort_closed:30801, wins:13, cohort_wins:9, attainment:54.2, meetings_received:51, outbound:0, win_rate:17.6, sx_pct:80.4, sx_wr:22.0, ads:3589, open_count:12, open_arr:37000, dvq1_arr:34000, s1_arr:0, nc1_arr:3000, w8_new:0, w8_wins:0 },
 ];
 
 const managers = [
@@ -436,6 +538,8 @@ function renderRepTable(region) {
 
     reps.forEach(r => {
       const selfNote = r.outbound > 0 ? `<span style="color:var(--accent);font-size:11px;font-family:'JetBrains Mono',monospace">+${r.outbound}</span>` : '<span style="color:var(--border)">—</span>';
+      const sxColor = r.sx_pct >= 80 ? 'var(--green)' : r.sx_pct >= 65 ? 'var(--amber)' : 'var(--red)';
+      const sxWrColor = r.sx_wr >= 25 ? 'var(--green)' : r.sx_wr >= 15 ? 'var(--amber)' : 'var(--red)';
       html += `<tr class="rep-row">
         <td style="padding-left:32px;color:var(--dim)">${r.region}</td>
         <td class="mono">${fmtFull(r.quota)}</td>
@@ -445,6 +549,8 @@ function renderRepTable(region) {
         <td class="mono">${r.meetings_received}</td>
         <td>${selfNote}</td>
         <td class="mono" style="color:${wrColor(r.win_rate)}">${r.win_rate}%</td>
+        <td class="mono" style="color:${sxColor}">${r.sx_pct}%</td>
+        <td class="mono" style="color:${sxWrColor}">${r.sx_wr}%</td>
         <td class="mono">${fmt(r.ads)}</td>
         <td class="mono">${r.open_count}</td>
         <td class="mono">${fmt(r.open_arr)}</td>
