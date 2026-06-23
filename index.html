@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Startups — Q2 Forecast · Week of Jun 23</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0d0f14;
+    --surface: #14171f;
+    --surface2: #1c2030;
+    --border: #252a38;
+    --border-light: #2e3448;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --dim: #9ca3af;
+    --accent: #6366f1;
+    --accent-dim: rgba(99,102,241,0.12);
+    --green: #10b981;
+    --green-dim: rgba(16,185,129,0.1);
+    --amber: #f59e0b;
+    --amber-dim: rgba(245,158,11,0.1);
+    --red: #ef4444;
+    --red-dim: rgba(239,68,68,0.1);
+    --blue: #3b82f6;
+    --blue-dim: rgba(59,130,246,0.1);
+    --amer: #8b5cf6;
+    --amer-dim: rgba(139,92,246,0.12);
+    --emea: #06b6d4;
+    --emea-dim: rgba(6,182,212,0.12);
+    --apac: #f97316;
+    --apac-dim: rgba(249,115,22,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 13px; line-height: 1.5; min-height: 100vh; }
+
+  /* AUTH */
+  #auth-overlay { position: fixed; inset: 0; z-index: 1000; background: var(--bg); display: flex; align-items: center; justify-content: center; }
+  .auth-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 40px 48px; width: 340px; text-align: center; }
+  .auth-logo { width: 36px; height: 36px; background: var(--accent); border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 20px; font-size: 18px; }
+  .auth-box h2 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .auth-box p { color: var(--muted); font-size: 12px; margin-bottom: 24px; }
+  .auth-box input { width: 100%; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 2px; text-align: center; margin-bottom: 12px; outline: none; transition: border-color 0.2s; }
+  .auth-box input:focus { border-color: var(--accent); }
+  .auth-box button { width: 100%; background: var(--accent); border: none; border-radius: 8px; padding: 10px; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .auth-error { color: var(--red); font-size: 11px; margin-top: 8px; min-height: 16px; }
+
+  #app { display: none; }
+
+  /* HEADER */
+  header { border-bottom: 1px solid var(--border); padding: 0 32px; height: 56px; display: flex; align-items: center; gap: 16px; }
+  .header-logo { width: 28px; height: 28px; background: var(--accent); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .header-title { font-size: 14px; font-weight: 600; }
+  .header-sub { color: var(--muted); font-size: 12px; }
+  .header-sep { flex: 1; }
+  .header-badge { background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(99,102,241,0.25); border-radius: 20px; padding: 3px 10px; font-size: 11px; font-weight: 500; }
+  .as-of { color: var(--muted); font-size: 11px; font-family: 'JetBrains Mono', monospace; }
+
+  main { padding: 28px 32px; max-width: 1480px; }
+
+  .section-label { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; margin-top: 32px; }
+  .section-label:first-child { margin-top: 0; }
+
+  /* KPI */
+  .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+  .kpi-label { color: var(--muted); font-size: 11px; font-weight: 500; margin-bottom: 6px; }
+  .kpi-value { font-size: 26px; font-weight: 700; font-family: 'JetBrains Mono', monospace; letter-spacing: -0.5px; }
+  .kpi-sub { color: var(--muted); font-size: 11px; margin-top: 4px; }
+  .kpi-pct { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 6px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; }
+  .green { color: var(--green); }
+  .amber { color: var(--amber); }
+  .red { color: var(--red); }
+  .pct-green { background: var(--green-dim); color: var(--green); }
+  .pct-amber { background: var(--amber-dim); color: var(--amber); }
+  .pct-red { background: var(--red-dim); color: var(--red); }
+
+  /* REGION CARDS */
+  .region-rollup { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .region-card { border-radius: 10px; padding: 20px; border: 1px solid; }
+  .region-card.amer { background: var(--amer-dim); border-color: rgba(139,92,246,0.25); }
+  .region-card.emea { background: var(--emea-dim); border-color: rgba(6,182,212,0.25); }
+  .region-card.apac { background: var(--apac-dim); border-color: rgba(249,115,22,0.25); }
+  .region-name { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; }
+  .region-name.amer { color: var(--amer); }
+  .region-name.emea { color: var(--emea); }
+  .region-name.apac { color: var(--apac); }
+  .region-stat { display: flex; justify-content: space-between; margin-bottom: 7px; font-size: 12px; }
+  .region-stat-label { color: var(--dim); }
+  .region-stat-val { font-weight: 600; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+  .region-divider { border: none; border-top: 1px solid rgba(255,255,255,0.07); margin: 14px 0; }
+  .region-attain-pct { font-size: 24px; font-weight: 700; font-family: 'JetBrains Mono', monospace; margin-bottom: 2px; }
+  .region-attain-label { color: var(--muted); font-size: 11px; }
+
+  /* WEEKLY TREND */
+  .trend-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; }
+  .trend-week { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 10px; text-align: center; }
+  .trend-week.current { border-color: var(--accent); background: var(--accent-dim); }
+  .trend-week-label { font-size: 9px; font-weight: 600; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+  .trend-week-label.partial { color: var(--accent); }
+  .trend-week-val { font-size: 18px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+  .trend-week-arr { font-size: 10px; color: var(--muted); margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
+  .trend-week-created { font-size: 10px; color: var(--dim); margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
+
+  /* REP TABLE */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .card-header { padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .card-title { font-size: 12px; font-weight: 600; }
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); }
+  .tab { padding: 10px 20px; font-size: 12px; font-weight: 500; cursor: pointer; border-bottom: 2px solid transparent; color: var(--muted); transition: all 0.15s; }
+  .tab:hover { color: var(--text); }
+  .tab.active-amer { color: var(--amer); border-color: var(--amer); }
+  .tab.active-emea { color: var(--emea); border-color: var(--emea); }
+  .tab.active-apac { color: var(--apac); border-color: var(--apac); }
+  .rep-table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 10px 14px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th:first-child { padding-left: 20px; }
+  td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; white-space: nowrap; }
+  td:first-child { padding-left: 20px; }
+  tr:last-child td { border-bottom: none; }
+  tr.manager-row td { background: var(--surface2); font-weight: 600; font-size: 12px; }
+  tr.rep-row:hover td { background: rgba(255,255,255,0.02); }
+  .mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+  .progress-wrap { display: flex; align-items: center; gap: 8px; }
+  .progress-bar-bg { height: 5px; background: var(--border); border-radius: 4px; width: 72px; flex-shrink: 0; overflow: hidden; }
+  .progress-bar-fill { height: 100%; border-radius: 4px; }
+  .region-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; }
+
+  /* PROJECTION SECTION */
+  .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .proj-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .proj-card-header { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .proj-rep-name { font-size: 13px; font-weight: 600; }
+  .proj-region-tag { font-size: 9px; font-weight: 700; letter-spacing: 0.1em; padding: 2px 7px; border-radius: 4px; }
+  .proj-body { padding: 14px 16px; }
+  .proj-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12px; }
+  .proj-row-label { color: var(--dim); }
+  .proj-row-val { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; }
+  .proj-divider { border: none; border-top: 1px solid var(--border); margin: 10px 0; }
+  .proj-landing { margin-top: 10px; }
+  .proj-landing-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .proj-landing-val { font-size: 20px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+  .proj-landing-pct { font-size: 11px; font-weight: 600; margin-left: 6px; }
+
+  /* RISK / UPSIDE TAGS */
+  .signal-bar { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 5px; }
+  .signal { display: flex; align-items: flex-start; gap: 7px; font-size: 11px; line-height: 1.4; color: var(--dim); }
+  .signal-icon { flex-shrink: 0; margin-top: 1px; }
+  .signal.risk .signal-icon { color: var(--red); }
+  .signal.upside .signal-icon { color: var(--green); }
+  .signal.watch .signal-icon { color: var(--amber); }
+
+  /* STAGE BADGE */
+  .stage-badge { font-size: 10px; font-weight: 600; padding: 1px 5px; border-radius: 3px; font-family: 'JetBrains Mono', monospace; }
+  .stage-dvq1 { background: var(--blue-dim); color: var(--blue); }
+  .stage-s1   { background: var(--amber-dim); color: var(--amber); }
+  .stage-nc1  { background: var(--green-dim); color: var(--green); }
+
+  /* PIPELINE MINI BARS in proj card */
+  .pipe-mini { display: flex; gap: 4px; margin-top: 8px; }
+  .pipe-mini-seg { height: 4px; border-radius: 2px; min-width: 4px; }
+
+  footer { border-top: 1px solid var(--border); padding: 14px 32px; color: var(--muted); font-size: 11px; display: flex; justify-content: space-between; align-items: center; margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<div id="auth-overlay">
+  <div class="auth-box">
+    <div class="auth-logo">🚀</div>
+    <h2>Startups Forecast</h2>
+    <p>Q2 FY26 · Weekly Tracker</p>
+    <input type="password" id="pw-input" placeholder="Enter password" onkeydown="if(event.key==='Enter')checkPw()">
+    <button onclick="checkPw()">Unlock</button>
+    <div class="auth-error" id="pw-error"></div>
+  </div>
+</div>
+
+<div id="app">
+<header>
+  <div class="header-logo">🚀</div>
+  <div>
+    <div class="header-title">Startups Segment — Q2 Forecast</div>
+    <div class="header-sub">AMER · EMEA · APAC &nbsp;|&nbsp; Sunit · Neenu · Rishabh</div>
+  </div>
+  <div class="header-sep"></div>
+  <div class="header-badge">Q2 FY26</div>
+  <div class="as-of">As of Jun 23, 2026</div>
+</header>
+
+<main>
+
+  <!-- ORG KPIs -->
+  <div class="section-label">Org Summary — Q2 to Date</div>
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Closed ARR (QTD)</div>
+      <div class="kpi-value green">$472K</div>
+      <div class="kpi-sub">Activity basis · 111 wins</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Total Q2 Quota</div>
+      <div class="kpi-value">$1.08M</div>
+      <div class="kpi-sub">9 active reps</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Quota Attainment</div>
+      <div class="kpi-value amber">43.7%</div>
+      <div class="kpi-sub"><span class="kpi-pct pct-amber">8 of 13 wks complete</span></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Open Pipeline</div>
+      <div class="kpi-value">$539K</div>
+      <div class="kpi-sub">127 active deals</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Meetings Received (Q2)</div>
+      <div class="kpi-value">447</div>
+      <div class="kpi-sub">Deals created May 1–Jun 23</div>
+    </div>
+  </div>
+
+  <!-- REGION ROLLUP -->
+  <div class="section-label" style="margin-top:28px;">Region Rollup</div>
+  <div class="region-rollup">
+    <div class="region-card amer">
+      <div class="region-name amer">AMER &nbsp;·&nbsp; Sunit Jogi</div>
+      <div class="region-stat"><span class="region-stat-label">Closed ARR</span><span class="region-stat-val">$190,350</span></div>
+      <div class="region-stat"><span class="region-stat-label">Q2 Quota</span><span class="region-stat-val">$420,000</span></div>
+      <div class="region-stat"><span class="region-stat-label">Open Pipeline</span><span class="region-stat-val">$213,500</span></div>
+      <div class="region-stat"><span class="region-stat-label">Meetings Received</span><span class="region-stat-val">130</span></div>
+      <div class="region-stat"><span class="region-stat-label">Wins</span><span class="region-stat-val">44</span></div>
+      <hr class="region-divider">
+      <div class="region-stat"><span class="region-stat-label">Win Rate (lead level)</span><span class="region-stat-val" style="color:var(--amber)">22.3%</span></div>
+      <div class="region-stat"><span class="region-stat-label">Cohort</span><span class="region-stat-val">29 won / 130 created</span></div>
+      <hr class="region-divider">
+      <div class="region-attain-pct amer">45.3%</div>
+      <div class="region-attain-label">of Q2 quota</div>
+    </div>
+    <div class="region-card emea">
+      <div class="region-name emea">EMEA &nbsp;·&nbsp; Neenu Muthu</div>
+      <div class="region-stat"><span class="region-stat-label">Closed ARR</span><span class="region-stat-val">$157,900</span></div>
+      <div class="region-stat"><span class="region-stat-label">Q2 Quota</span><span class="region-stat-val">$490,000</span></div>
+      <div class="region-stat"><span class="region-stat-label">Open Pipeline</span><span class="region-stat-val">$182,250</span></div>
+      <div class="region-stat"><span class="region-stat-label">Meetings Received</span><span class="region-stat-val">139</span></div>
+      <div class="region-stat"><span class="region-stat-label">Wins</span><span class="region-stat-val">35</span></div>
+      <hr class="region-divider">
+      <div class="region-stat"><span class="region-stat-label">Win Rate (lead level)</span><span class="region-stat-val" style="color:var(--amber)">20.1%</span></div>
+      <div class="region-stat"><span class="region-stat-label">Cohort</span><span class="region-stat-val">28 won / 139 created</span></div>
+      <hr class="region-divider">
+      <div class="region-attain-pct emea">32.2%</div>
+      <div class="region-attain-label">of Q2 quota · highest risk region</div>
+    </div>
+    <div class="region-card apac">
+      <div class="region-name apac">APAC &nbsp;·&nbsp; Rishabh Karpa</div>
+      <div class="region-stat"><span class="region-stat-label">Closed ARR</span><span class="region-stat-val">$123,558</span></div>
+      <div class="region-stat"><span class="region-stat-label">Q2 Quota</span><span class="region-stat-val">$258,000</span></div>
+      <div class="region-stat"><span class="region-stat-label">Open Pipeline</span><span class="region-stat-val">$143,300</span></div>
+      <div class="region-stat"><span class="region-stat-label">Meetings Received</span><span class="region-stat-val">178</span></div>
+      <div class="region-stat"><span class="region-stat-label">Wins</span><span class="region-stat-val">32</span></div>
+      <hr class="region-divider">
+      <div class="region-stat"><span class="region-stat-label">Win Rate (lead level)</span><span class="region-stat-val" style="color:var(--red)">12.4%</span></div>
+      <div class="region-stat"><span class="region-stat-label">Cohort</span><span class="region-stat-val">22 won / 178 created</span></div>
+      <hr class="region-divider">
+      <div class="region-attain-pct apac">47.9%</div>
+      <div class="region-attain-label">of Q2 quota · most meetings, lowest conversion</div>
+    </div>
+  </div>
+
+  <!-- WEEKLY TREND -->
+  <div class="section-label" style="margin-top:32px;">Q2 Weekly Trend — Wins &amp; New Meetings</div>
+  <div class="card">
+    <div style="padding:16px 20px">
+      <div class="trend-grid">
+        <div class="trend-week"><div class="trend-week-label">W1<br>May 1–7</div><div class="trend-week-val">5</div><div class="trend-week-arr">$20.7K</div><div class="trend-week-created">53 meetings</div></div>
+        <div class="trend-week"><div class="trend-week-label">W2<br>May 8–14</div><div class="trend-week-val">9</div><div class="trend-week-arr">$41.7K</div><div class="trend-week-created">35 meetings</div></div>
+        <div class="trend-week"><div class="trend-week-label">W3<br>May 15–21</div><div class="trend-week-val">8</div><div class="trend-week-arr">$30.8K</div><div class="trend-week-created">64 meetings</div></div>
+        <div class="trend-week"><div class="trend-week-label">W4<br>May 22–28</div><div class="trend-week-val">15</div><div class="trend-week-arr">$60.9K</div><div class="trend-week-created">62 meetings</div></div>
+        <div class="trend-week"><div class="trend-week-label">W5<br>May 29–Jun 4</div><div class="trend-week-val">19</div><div class="trend-week-arr">$72.5K</div><div class="trend-week-created">73 meetings</div></div>
+        <div class="trend-week"><div class="trend-week-label">W6<br>Jun 5–11</div><div class="trend-week-val">12</div><div class="trend-week-arr">$55.4K</div><div class="trend-week-created">51 meetings</div></div>
+        <div class="trend-week"><div class="trend-week-label">W7<br>Jun 12–18</div><div class="trend-week-val">15</div><div class="trend-week-arr">$58.7K</div><div class="trend-week-created">36 meetings</div></div>
+        <div class="trend-week current"><div class="trend-week-label partial">W8*<br>Jun 19–23</div><div class="trend-week-val" style="color:var(--accent)">8</div><div class="trend-week-arr">$38.5K</div><div class="trend-week-created">7 meetings</div></div>
+      </div>
+      <div style="margin-top:10px;color:var(--muted);font-size:10px;">* W8 partial week (Mon–Tue). Wins = closed by close date. Win rate = same-quarter cohort: both create date &amp; close date in Q2.</div>
+    </div>
+  </div>
+
+  <!-- REP TABLE -->
+  <div class="section-label" style="margin-top:32px;">Rep Performance — Q2 to Date</div>
+  <div class="card">
+    <div class="tabs">
+      <div class="tab active-amer" onclick="showRegion('amer',this)">AMER</div>
+      <div class="tab" onclick="showRegion('emea',this)">EMEA</div>
+      <div class="tab" onclick="showRegion('apac',this)">APAC</div>
+      <div class="tab" onclick="showRegion('all',this)">All Regions</div>
+    </div>
+    <div class="rep-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Region</th>
+            <th>Q2 Quota</th>
+            <th>Closed ARR</th>
+            <th>Attainment</th>
+            <th>Wins</th>
+            <th>Meetings Rcvd</th>
+            <th>Self-Created</th>
+            <th>Win Rate (cohort)</th>
+            <th>Avg Deal Size</th>
+            <th>Open Deals</th>
+            <th>Open ARR</th>
+            <th>W8 Meetings</th>
+            <th>W8 Wins</th>
+          </tr>
+        </thead>
+        <tbody id="rep-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PROJECTIONS -->
+  <div class="section-label" style="margin-top:32px;">End-of-Quarter Projections — Rep Level</div>
+  <div style="color:var(--muted);font-size:11px;margin-bottom:14px;">Projected landing = Closed ARR + weighted open pipeline (NC1 × 80%, S1 × 55%, DVQ1 × 25%). Risks and upside flagged per rep.</div>
+  <div class="proj-grid" id="proj-grid"></div>
+
+</main>
+
+<footer>
+  <div>Sprinto · Head of SMB Sales · Confidential</div>
+  <div><span>HubSpot export Jun 23 2026 · Q2 = May 1 – Jul 31 · Win rate = same-quarter cohort</span></div>
+</footer>
+</div>
+
+<script>
+const PW = 'sprinto2026';
+function checkPw() {
+  if (document.getElementById('pw-input').value === PW) {
+    document.getElementById('auth-overlay').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+  } else {
+    document.getElementById('pw-error').textContent = 'Incorrect password.';
+    document.getElementById('pw-input').value = '';
+  }
+}
+
+const repData = [
+  { rep:'Amulya Sharma', region:'AMER', manager:'Sunit Jogi', quota:140000, closed_arr:88000, cohort_closed:45000, wins:21, cohort_wins:11, attainment:62.9, meetings_received:66, outbound:1, win_rate:16.7, ads:4190, open_count:32, open_arr:134500, dvq1_arr:115500, s1_arr:0, nc1_arr:19000, w8_new:0, w8_wins:1 },
+  { rep:'Kshirja Bedi', region:'AMER', manager:'Sunit Jogi', quota:140000, closed_arr:59850, cohort_closed:38500, wins:14, cohort_wins:9, attainment:42.8, meetings_received:22, outbound:0, win_rate:40.9, ads:4275, open_count:2, open_arr:8000, dvq1_arr:0, s1_arr:4000, nc1_arr:4000, w8_new:1, w8_wins:0 },
+  { rep:'Kurian Koshy', region:'AMER', manager:'Sunit Jogi', quota:140000, closed_arr:42500, cohort_closed:42500, wins:9, cohort_wins:9, attainment:30.4, meetings_received:42, outbound:0, win_rate:21.4, ads:4722, open_count:14, open_arr:71000, dvq1_arr:49000, s1_arr:5500, nc1_arr:16500, w8_new:2, w8_wins:1 },
+  { rep:'Gurjot Kaur', region:'EMEA', manager:'Neenu Muthu', quota:140000, closed_arr:29750, cohort_closed:25000, wins:6, cohort_wins:5, attainment:21.2, meetings_received:42, outbound:0, win_rate:11.9, ads:4958, open_count:14, open_arr:67500, dvq1_arr:43000, s1_arr:20500, nc1_arr:4000, w8_new:2, w8_wins:0 },
+  { rep:'John Patrick', region:'EMEA', manager:'Neenu Muthu', quota:70000, closed_arr:49500, cohort_closed:37500, wins:13, cohort_wins:10, attainment:70.7, meetings_received:55, outbound:1, win_rate:18.2, ads:3808, open_count:13, open_arr:46500, dvq1_arr:46500, s1_arr:0, nc1_arr:0, w8_new:2, w8_wins:1 },
+  { rep:'Keerthana Daggupati', region:'EMEA', manager:'Neenu Muthu', quota:140000, closed_arr:78650, cohort_closed:64650, wins:16, cohort_wins:13, attainment:56.2, meetings_received:42, outbound:0, win_rate:31.0, ads:4916, open_count:11, open_arr:51250, dvq1_arr:35750, s1_arr:0, nc1_arr:15500, w8_new:0, w8_wins:4 },
+  { rep:'Nikhat Sidiqha', region:'APAC', manager:'Rishabh Karpa', quota:86000, closed_arr:38327, cohort_closed:30900, wins:9, cohort_wins:7, attainment:44.6, meetings_received:66, outbound:0, win_rate:10.6, ads:4259, open_count:8, open_arr:29550, dvq1_arr:16350, s1_arr:0, nc1_arr:13200, w8_new:0, w8_wins:0 },
+  { rep:'Reynold Lopes', region:'APAC', manager:'Rishabh Karpa', quota:86000, closed_arr:38580, cohort_closed:25000, wins:10, cohort_wins:6, attainment:44.9, meetings_received:61, outbound:1, win_rate:9.8, ads:3858, open_count:21, open_arr:93750, dvq1_arr:83000, s1_arr:0, nc1_arr:10750, w8_new:0, w8_wins:1 },
+  { rep:'Rudraksh Arora', region:'APAC', manager:'Rishabh Karpa', quota:86000, closed_arr:46652, cohort_closed:30801, wins:13, cohort_wins:9, attainment:54.2, meetings_received:51, outbound:0, win_rate:17.6, ads:3589, open_count:12, open_arr:37000, dvq1_arr:34000, s1_arr:0, nc1_arr:3000, w8_new:0, w8_wins:0 },
+];
+
+const managers = [
+  { manager:'Sunit Jogi', region:'AMER', quota:420000, closed_arr:190350, wins:44, meetings_received:130, open_arr:213500, wr:22.3, cohort_won:29 },
+  { manager:'Neenu Muthu', region:'EMEA', quota:490000, closed_arr:157900, wins:35, meetings_received:139, open_arr:182250, wr:20.1, cohort_won:28 },
+  { manager:'Rishabh Karpa', region:'APAC', quota:258000, closed_arr:123558, wins:32, meetings_received:178, open_arr:143300, wr:12.4, cohort_won:22 },
+];
+
+function fmt(n) { return n >= 1000 ? '$' + Math.round(n/1000) + 'K' : '$' + n.toLocaleString(); }
+function fmtFull(n) { return '$' + Math.round(n).toLocaleString(); }
+function regionColor(r) { return {AMER:'var(--amer)',EMEA:'var(--emea)',APAC:'var(--apac)'}[r]; }
+function attColor(a) { return a >= 60 ? 'var(--green)' : a >= 40 ? 'var(--amber)' : 'var(--red)'; }
+function attClass(a) { return a >= 60 ? 'pct-green' : a >= 40 ? 'pct-amber' : 'pct-red'; }
+function wrColor(w) { return w >= 25 ? 'var(--green)' : w >= 15 ? 'var(--amber)' : 'var(--red)'; }
+
+// Projections
+function projectRep(r) {
+  const proj_add = (r.dvq1_arr * 0.25) + (r.s1_arr * 0.55) + (r.nc1_arr * 0.80);
+  const proj_total = r.closed_arr + proj_add;
+  const gap = r.quota - proj_total;
+  return { proj_add, proj_total, gap };
+}
+
+// Signals per rep
+function getSignals(r) {
+  const { proj_total, gap } = projectRep(r);
+  const signals = [];
+  const pct = proj_total / r.quota * 100;
+
+  if (r.nc1_arr > 0) signals.push({ type:'upside', text: `${fmt(r.nc1_arr)} in NC1 — high probability, expected to close Q2` });
+  if (r.s1_arr > 0) signals.push({ type:'upside', text: `${fmt(r.s1_arr)} in S1 — solutioning stage, convertible with effort` });
+  if (r.dvq1_arr > 20000 && r.win_rate < 15) signals.push({ type:'risk', text: `${fmt(r.dvq1_arr)} in DVQ1 but win rate is ${r.win_rate}% — most will not close this quarter` });
+  if (r.dvq1_arr > 20000 && r.win_rate >= 15) signals.push({ type:'watch', text: `${fmt(r.dvq1_arr)} in DVQ1 — conversion dependent on deal velocity in remaining 5 wks` });
+  if (r.win_rate < 12) signals.push({ type:'risk', text: `Win rate below 12% — lead quality or discovery conversion needs review` });
+  if (r.meetings_received > 55 && r.win_rate < 15) signals.push({ type:'risk', text: `High meeting volume (${r.meetings_received}) but low conversion — capacity may be spread too thin` });
+  if (gap > r.quota * 0.4) signals.push({ type:'risk', text: `Gap to quota (${fmt(gap)}) unlikely to be closed from current pipeline alone` });
+  if (gap < r.quota * 0.15 && gap > 0) signals.push({ type:'upside', text: `Close to quota — ${fmt(gap)} gap is bridgeable if NC1/S1 deals convert` });
+  if (gap <= 0) signals.push({ type:'upside', text: `On track to meet or exceed quota with current pipeline` });
+  if (r.open_count > 20) signals.push({ type:'watch', text: `${r.open_count} open deals — high volume; prioritization discipline critical` });
+
+  return signals;
+}
+
+// Render rep table
+let currentRegion = 'amer';
+function showRegion(region, tabEl) {
+  currentRegion = region;
+  document.querySelectorAll('.tab').forEach(t => t.className = 'tab');
+  tabEl.className = 'tab active-' + region.toLowerCase();
+  renderRepTable(region);
+}
+
+function renderRepTable(region) {
+  const tbody = document.getElementById('rep-tbody');
+  let html = '';
+  const mgrs = region === 'all' ? managers : managers.filter(m => m.region === region.toUpperCase());
+
+  mgrs.forEach(mgr => {
+    const reps = repData.filter(r => r.region === mgr.region);
+    const att = mgr.closed_arr / mgr.quota * 100;
+    const color = regionColor(mgr.region);
+
+    html += `<tr class="manager-row">
+      <td><span class="region-dot" style="background:${color}"></span>${mgr.manager} <span style="color:var(--muted);font-size:10px;font-weight:400">(${mgr.region})</span></td>
+      <td class="mono">${fmtFull(mgr.quota)}</td>
+      <td class="mono" style="color:${color}">${fmtFull(mgr.closed_arr)}</td>
+      <td><div class="progress-wrap"><span class="kpi-pct ${attClass(att)}" style="min-width:44px">${att.toFixed(1)}%</span><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${Math.min(att,100)}%;background:${attColor(att)}"></div></div></div></td>
+      <td class="mono">${mgr.wins}</td>
+      <td class="mono">${mgr.meetings_received}</td>
+      <td>—</td>
+      <td class="mono" style="color:${wrColor(mgr.wr)}">${mgr.wr}%</td>
+      <td>—</td>
+      <td class="mono">${reps.reduce((a,r)=>a+r.open_count,0)}</td>
+      <td class="mono">${fmtFull(mgr.open_arr)}</td>
+      <td>—</td><td>—</td>
+    </tr>`;
+
+    reps.forEach(r => {
+      const selfNote = r.outbound > 0 ? `<span style="color:var(--accent);font-size:11px;font-family:'JetBrains Mono',monospace">+${r.outbound}</span>` : '<span style="color:var(--border)">—</span>';
+      html += `<tr class="rep-row">
+        <td style="padding-left:32px;color:var(--dim)">${r.region}</td>
+        <td class="mono">${fmtFull(r.quota)}</td>
+        <td class="mono">${fmtFull(r.closed_arr)}</td>
+        <td><div class="progress-wrap"><span class="kpi-pct ${attClass(r.attainment)}" style="min-width:44px">${r.attainment}%</span><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${Math.min(r.attainment,100)}%;background:${attColor(r.attainment)}"></div></div></div></td>
+        <td class="mono">${r.wins}</td>
+        <td class="mono">${r.meetings_received}</td>
+        <td>${selfNote}</td>
+        <td class="mono" style="color:${wrColor(r.win_rate)}">${r.win_rate}%</td>
+        <td class="mono">${fmt(r.ads)}</td>
+        <td class="mono">${r.open_count}</td>
+        <td class="mono">${fmt(r.open_arr)}</td>
+        <td class="mono" style="color:${r.w8_new>0?'var(--accent)':'var(--muted)'}">${r.w8_new}</td>
+        <td class="mono" style="color:${r.w8_wins>0?'var(--green)':'var(--muted)'}">${r.w8_wins}</td>
+      </tr>`;
+    });
+  });
+  tbody.innerHTML = html;
+}
+
+// Render projection cards
+function renderProj() {
+  const grid = document.getElementById('proj-grid');
+  let html = '';
+  repData.forEach(r => {
+    const { proj_add, proj_total, gap } = projectRep(r);
+    const pct = proj_total / r.quota * 100;
+    const color = regionColor(r.region);
+    const pctColor = pct >= 80 ? 'var(--green)' : pct >= 55 ? 'var(--amber)' : 'var(--red)';
+    const pctClass = pct >= 80 ? 'pct-green' : pct >= 55 ? 'pct-amber' : 'pct-red';
+    const signals = getSignals(r);
+
+    // Mini pipeline bar
+    const totalPipe = r.dvq1_arr + r.s1_arr + r.nc1_arr;
+    const dvq1w = totalPipe > 0 ? (r.dvq1_arr / totalPipe * 100) : 0;
+    const s1w   = totalPipe > 0 ? (r.s1_arr   / totalPipe * 100) : 0;
+    const nc1w  = totalPipe > 0 ? (r.nc1_arr  / totalPipe * 100) : 0;
+
+    const signalHtml = signals.map(s => {
+      const icon = s.type === 'risk' ? '▼' : s.type === 'upside' ? '▲' : '◆';
+      return `<div class="signal ${s.type}"><span class="signal-icon">${icon}</span><span>${s.text}</span></div>`;
+    }).join('');
+
+    html += `<div class="proj-card">
+      <div class="proj-card-header">
+        <div class="proj-rep-name">${r.rep}</div>
+        <span class="proj-region-tag" style="background:${color}22;color:${color}">${r.region}</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-row"><span class="proj-row-label">Closed ARR</span><span class="proj-row-val">${fmtFull(r.closed_arr)}</span></div>
+        <div class="proj-row"><span class="proj-row-label">Open pipeline</span><span class="proj-row-val">${fmtFull(r.dvq1_arr + r.s1_arr + r.nc1_arr)}</span></div>
+        <div class="pipe-mini" title="DVQ1 / S1 / NC1">
+          ${r.dvq1_arr > 0 ? `<div class="pipe-mini-seg stage-dvq1" style="flex:${dvq1w};background:var(--blue)" title="DVQ1: ${fmt(r.dvq1_arr)}"></div>` : ''}
+          ${r.s1_arr > 0   ? `<div class="pipe-mini-seg" style="flex:${s1w};background:var(--amber)" title="S1: ${fmt(r.s1_arr)}"></div>` : ''}
+          ${r.nc1_arr > 0  ? `<div class="pipe-mini-seg" style="flex:${nc1w};background:var(--green)" title="NC1: ${fmt(r.nc1_arr)}"></div>` : ''}
+          ${totalPipe === 0 ? `<div class="pipe-mini-seg" style="flex:100;background:var(--border)"></div>` : ''}
+        </div>
+        <div style="display:flex;gap:8px;margin-top:6px;font-size:10px;color:var(--muted);">
+          ${r.dvq1_arr > 0 ? `<span>DVQ1 ${fmt(r.dvq1_arr)}</span>` : ''}
+          ${r.s1_arr > 0   ? `<span style="color:var(--amber)">S1 ${fmt(r.s1_arr)}</span>` : ''}
+          ${r.nc1_arr > 0  ? `<span style="color:var(--green)">NC1 ${fmt(r.nc1_arr)}</span>` : ''}
+          ${totalPipe === 0 ? `<span style="color:var(--muted)">No open deals</span>` : ''}
+        </div>
+        <hr class="proj-divider">
+        <div class="proj-row"><span class="proj-row-label">Projected add'l ARR</span><span class="proj-row-val">+ ${fmtFull(proj_add)}</span></div>
+        <div class="proj-landing">
+          <div class="proj-landing-label">Projected landing</div>
+          <div>
+            <span class="proj-landing-val" style="color:${pctColor}">${fmtFull(proj_total)}</span>
+            <span class="kpi-pct ${pctClass} proj-landing-pct">${pct.toFixed(0)}%</span>
+          </div>
+          <div style="margin-top:4px;font-size:11px;color:var(--muted)">Quota: ${fmtFull(r.quota)} &nbsp;·&nbsp; ${gap > 0 ? `Gap: <span style="color:var(--red)">${fmtFull(gap)}</span>` : `<span style="color:var(--green)">Surplus: ${fmtFull(Math.abs(gap))}</span>`}</div>
+        </div>
+        <div class="signal-bar">${signalHtml || '<div class="signal watch"><span class="signal-icon">◆</span><span>No pipeline signals — monitor inbound flow</span></div>'}</div>
+      </div>
+    </div>`;
+  });
+  grid.innerHTML = html;
+}
+
+renderRepTable('amer');
+renderProj();
+</script>
+</body>
+</html>
